@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animation œil</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #ffffff; }
+    .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Ajuster si l’appliquette est rognée */
+    #player {
+      width: 800px;
+      height: 600px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="player"></div>
+  </div>
+
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+  <script>
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+    player.style.width = "100%";
+    player.style.height = "100%";
+    document.getElementById("player").appendChild(player);
+    player.load("oeil.swf");
+  </script>
+</body>
+</html>
